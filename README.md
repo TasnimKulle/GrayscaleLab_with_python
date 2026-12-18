@@ -77,3 +77,4 @@ A higher value is not automatically better for contrast, entropy or edge density
 
 Khudhair, Z. N., et al. (2023). *Color to Grayscale Image Conversion Based on Singular Value Decomposition*. IEEE Access, 11. DOI: 10.1109/ACCESS.2023.3279734.
 # GrayscaleLab_with_python
+# GrayscaleLab_with_python
