@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+.streamlit/
+data/input/*
+data/output/*
+!data/input/.gitkeep
+!data/output/.gitkeep
