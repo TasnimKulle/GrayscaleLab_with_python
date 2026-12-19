@@ -42,7 +42,7 @@ with st.sidebar:
 
 uploaded = st.file_uploader(
     "Upload an RGB image",
-    type=["png", "jpg", "jpeg", "bmp", "tif", "tiff"]
+    type=["png", "jpg", "jpeg", "bmp", "tif", "tiff", "webp"]
 )
 
 
