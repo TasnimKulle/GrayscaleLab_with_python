@@ -33,27 +33,30 @@ with st.sidebar:
         default=["Luminosity", "OpenCV", "SVD-based (research)"]
     )
     st.divider()
-    st.subheader("SVD research parameters")
+    st.subheader("SVD based conversion parameters")
     channel = st.selectbox("Weighted RGB channel", ["Red", "Green", "Blue"], index=1)
     weight = st.slider("Channel weight", min_value=1.0, max_value=8.0, value=3.0, step=0.5)
     divisor = st.slider("Divisor (k)", min_value=1.0, max_value=8.0, value=2.0, step=0.5)
-    st.caption("The SVD method follows the paper's weighted pixel-vector norm / k formulation.")
+    st.caption("Adjust the RGB channel, channel weight, and divisor "
+               "to explore their effects on the grayscale output. ")
 
 uploaded = st.file_uploader(
     "Upload an RGB image",
     type=["png", "jpg", "jpeg", "bmp", "tif", "tiff"]
 )
 
+
 if uploaded is None:
     st.info("Upload an image to compare grayscale conversion methods.")
     st.markdown("""
-    **Workflow**
-    1. Upload an RGB image.
-    2. Select one or more conversion algorithms.
-    3. Adjust the SVD channel, weight and divisor.
-    4. Compare outputs and image statistics.
-    5. Download the converted images and CSV evaluation report.
-    """)
+**Project Workflow**
+1. Upload an original RGB image.
+2. Select grayscale conversion methods.
+3. Configure the SVD-based conversion parameters.
+4. Generate and compare grayscale images.
+5. Evaluate image statistics and structural similarity.
+6. Download grayscale results and evaluation reports.
+""")
     st.stop()
 
 try:
@@ -95,11 +98,11 @@ for idx, (name, gray) in enumerate(results.items()):
         st.image(gray, caption=name, use_container_width=True, clamp=True)
 
 st.divider()
-st.subheader("Quantitative evaluation")
+st.subheader("Image Quality Evaluation")
 st.caption(
-    "These are descriptive image statistics. SSIM is calculated against the luminosity "
-    "conversion as a reference, not as an absolute human-perception score. Higher entropy, "
-    "contrast or edge density is not automatically better."
+     "This section compares the grayscale outputs using "
+    "Mean Intensity, Standard Deviation, Entropy, "
+    "Edge Density, and Structural Similarity (SSIM)."
 )
 rows = []
 for name, gray in results.items():
